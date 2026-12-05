@@ -17,7 +17,7 @@ Apple Watch app with retro LCD-style date complications (Month first, Day first,
 - The build number goes up by 1 on every upload.
 - Every update: change the version and build number on both the iPhone wrapper target "LCD Date" and the "LCD Date Watch App" target, so they match. Archive with the "LCD Date" scheme. The complications target (LCDDateWidgetsExtension) needs the same build number too, or Apple rejects the upload.
 - iPhone and Apple Watch icons must match (Guideline 2.3.8): when the icon changes, put the same 1024×1024 picture (no transparency) in both `LCD Date/Assets.xcassets` and `LCD Date Watch App/Assets.xcassets`.
-- Every December: make a new version with the icon's year changed to the new year, submit it early in December, and schedule it to release on January 1.
+- Every December: make a new version with the icon's year changed to the new year, submit it early in December, and schedule it to release on January 1. Make the icon with `swift IconMaker/make-icon.swift <year>` (writes both AppIcon.png files); don't redraw the icon by hand. Show Senalbert the new icon before committing.
 
 ## Senalbert's projects
 

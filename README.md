@@ -81,6 +81,7 @@ LCDDateWidgets/           WidgetKit extension with the complications
   LCDDateWidgets.swift    Date styles, timeline, complication views
   Info.plist
 LCD Date.xcodeproj/       Xcode project
+IconMaker/                Makes the app icon for a new year (see Versions)
 docs/                     Images for this README
 ```
 
@@ -98,13 +99,20 @@ LCD Date has no accounts, ads, analytics or network code, and asks for no permis
 - Every update gets a short, plain-English "What's New in This Version" list in App Store Connect, and the same list is added below.
 - The build number goes up by 1 on every upload, even when the version stays the same (for example, after a rejection).
 - **Update the wrapper too.** The app has two parts in Xcode: the iPhone wrapper ("LCD Date") and the Apple Watch app ("LCD Date Watch App"). Every update, change the version and build number on **both**, so they match. Then archive with the "LCD Date" scheme (Product → Archive) and upload. The complications (LCDDateWidgetsExtension) get the same build number as well, because Apple requires it to match the app it's inside.
-- **New icon every year.** The app icon shows the year (`2026`). Every December, make a new version with the icon's year changed to the new year, submit it early in December, and in App Store Connect schedule it to release on **January 1**.
+- **New icon every year.** The app icon shows the year (`2027`). Every December, make a new version with the icon's year changed to the new year, submit it early in December, and in App Store Connect schedule it to release on **January 1**. To make the new icon, run this in the project folder (with the new year); it puts the icon in both places, the iPhone wrapper and the Apple Watch app:
+
+  ```
+  swift IconMaker/make-icon.swift 2028
+  ```
+
+  To only look at it first, add a file to save it to: `swift IconMaker/make-icon.swift 2028 ~/Desktop/icon-2028.png`. The `IconMaker` folder has the icon with the year left blank (`icon-no-year.png`) and the original dotted 0 (`zero.png`); the script writes the year in Menlo Bold with the same color and soft shadow.
 - **iPhone and Apple Watch icons must match** (App Store Guideline 2.3.8). The icon lives in two places: `LCD Date/Assets.xcassets` (iPhone wrapper) and `LCD Date Watch App/Assets.xcassets` (Apple Watch app). Whenever the icon changes, put the same 1024×1024 picture, with no transparency, in both.
 
 | Version | What's new |
 | --- | --- |
 | 1.0 | First App Store release. |
 | 1.1 | LCD Date is now in Spanish. When your Apple Watch is set to Spanish, the app, the complications and the day names show in Spanish. |
+| 1.2 | New icon for 2027. |
 
 ## Author
 
